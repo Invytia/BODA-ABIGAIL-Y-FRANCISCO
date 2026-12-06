@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aniversario de Bodas de Abigail y Francisco - 2027</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #F6EDE4;
+            --accent: #B65A3A;          /* terracota */
+            --dark: #4A2418;            /* café terracota oscuro */
+            --gold: #C9976B;            /* arena / cobre claro */
+            --cream: #FBF4EC;
+            --white: #FFFFFF;
+            --text-color: #3E2A22;
+
+            --font-title: 'Playfair Display', serif;
+            --font-script: 'Great Vibes', cursive;
+            --font-body: 'Lora', serif;
+            --font-sans: 'Montserrat', sans-serif;
+        }
+
+        html { font-size: 18px; } /* base más grande: escala todo el texto en rem */
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: #e6d9cc;
+            color: var(--text-color);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+        }
+
+        /* ===== ANIMACIONES ===== */
+        @keyframes shimmerText { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+        @keyframes pulseGlow {
+            0% { text-shadow: 0 0 5px rgba(201,151,107,0.3); transform: scale(1); }
+            50% { text-shadow: 0 0 20px rgba(201,151,107,0.9); transform: scale(1.05); }
+            100% { text-shadow: 0 0 5px rgba(201,151,107,0.3); transform: scale(1); }
+        }
+        @keyframes floatEffect { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        @keyframes expandLine { 0% { width: 0; opacity: 0; } 100% { width: 40px; opacity: 1; } }
+        @keyframes sparkleAnim { 0%,100% { opacity: 0; transform: scale(0) rotate(0deg); } 50% { opacity: 1; transform: scale(1) rotate(180deg); } }
+        @keyframes buttonShine { 0% { left: -100%; } 20% { left: 200%; } 100% { left: 200%; } }
+
+        .shimmer-text {
+            background: linear-gradient(90deg, var(--accent) 0%, var(--gold) 30%, #fff 50%, var(--gold) 70%, var(--accent) 100%);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shimmerText 4s linear infinite;
+        }
+        .glowing-icon { animation: pulseGlow 2.5s infinite ease-in-out; color: var(--gold); }
+
+        .sparkle-container { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+        .sparkle { position: absolute; color: var(--gold); animation: sparkleAnim 3s infinite ease-in-out; }
+        .sparkle:nth-child(1) { top: 10%; left: 15%; animation-delay: 0s; font-size: 0.8rem; }
+        .sparkle:nth-child(2) { top: 30%; right: 10%; animation-delay: 1.5s; font-size: 1.5rem; }
+        .sparkle:nth-child(3) { bottom: 20%; left: 20%; animation-delay: 0.7s; font-size: 1rem; }
+        .sparkle:nth-child(4) { bottom: 10%; right: 15%; animation-delay: 2.2s; font-size: 0.9rem; }
+
+        .fade-in { opacity: 0; transform: translateY(40px); transition: opacity 0.8s cubic-bezier(0.25,0.46,0.45,0.94), transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94); }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .scale-in { opacity: 0; transform: scale(0.9); transition: all 0.8s cubic-bezier(0.25,0.46,0.45,0.94); }
+        .scale-in.visible { opacity: 1; transform: scale(1); }
+
+        /* ===== SOBRE ===== */
+        #envelope-screen {
+            position: fixed; inset: 0; width: 100%; height: 100vh;
+            background-color: var(--dark);
+            background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+            z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+        .envelope-wrapper { position: relative; width: 340px; max-width: 90vw; height: 230px; z-index: 2; cursor: pointer; perspective: 1000px; transition: transform 0.3s ease; animation: floatEffect 4s infinite ease-in-out; }
+        .envelope-wrapper:hover { transform: scale(1.05); }
+        .envelope-body { position: absolute; inset: 0; background-color: #ffffff; border-radius: 4px; box-shadow: 0 15px 40px rgba(0,0,0,0.5), 0 0 30px rgba(201,151,107,0.35); overflow: hidden; }
+        .envelope-front { position: absolute; inset: 0; z-index: 3; border-left: 170px solid #f9f4ee; border-right: 170px solid #f9f4ee; border-bottom: 120px solid #f0e6dc; border-top: 110px solid transparent; pointer-events: none; }
+        .envelope-flap { position: absolute; top: 0; left: 0; width: 0; height: 0; border-left: 170px solid transparent; border-right: 170px solid transparent; border-top: 130px solid #ffffff; transform-origin: top; transition: transform 0.8s cubic-bezier(0.4,0,0.2,1); z-index: 4; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.15)); }
+        .seal { position: absolute; top: -15px; left: -27px; width: 55px; height: 55px; background-color: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); font-family: var(--font-title); font-size: 1.3rem; z-index: 5; transition: opacity 0.3s ease; box-shadow: 0 0 15px rgba(182,90,58,0.8); }
+        .envelope-wrapper.open .envelope-flap { transform: rotateX(180deg); z-index: 1; filter: none; }
+        .envelope-wrapper.open .seal { opacity: 0; }
+        .envelope-text { position: relative; z-index: 2; color: var(--gold); font-family: var(--font-sans); font-size: 0.9rem; letter-spacing: 3px; margin-top: 40px; text-transform: uppercase; animation: pulseGlow 2s infinite alternate; }
+
+        /* ===== AUDIO ===== */
+        #audio-btn {
+            position: fixed; bottom: 25px; right: 25px; background-color: var(--accent); color: var(--white);
+            border: none; border-radius: 50%; width: 55px; height: 55px; font-size: 1.2rem;
+            cursor: pointer; z-index: 9000; box-shadow: 0 0 20px rgba(182,90,58,0.6);
+            transition: transform 0.3s ease, background-color 0.3s ease; display: none; align-items: center; justify-content: center;
+        }
+        #audio-btn:hover { transform: scale(1.1); background-color: var(--dark); }
+
+        /* ===== ESTRUCTURA ===== */
+        #invitation-content { display: flex; justify-content: center; padding: 20px 10px; visibility: hidden; opacity: 0; transition: opacity 1s ease; }
+        .invitation-container { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 1200px; width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,0.3); border-radius: 8px; overflow: hidden; }
+        .column { display: flex; flex-direction: column; align-items: center; padding: 50px 20px; text-align: center; position: relative; }
+        .col-light { background-color: var(--bg-color); background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png'); color: var(--text-color); }
+        .col-dark { background-color: var(--dark); background-image: url('https://www.transparenttextures.com/patterns/stardust.png'); color: var(--cream); box-shadow: inset 0 0 30px rgba(0,0,0,0.5); z-index: 2; }
+
+        h1, h2, h3 { font-family: var(--font-title); font-weight: 400; }
+        .script-text { font-family: var(--font-script); color: var(--accent); }
+
+        .divider { display: flex; align-items: center; justify-content: center; margin: 25px 0; color: var(--gold); }
+        .divider::before, .divider::after { content: ""; height: 1px; background-color: var(--gold); margin: 0 15px; width: 0; }
+        .divider.visible::before, .divider.visible::after { animation: expandLine 1s ease forwards; }
+
+        .btn {
+            position: relative; display: inline-block; background-color: var(--accent); color: var(--cream);
+            padding: 15px 25px; text-decoration: none; font-family: var(--font-sans); font-size: 0.85rem; letter-spacing: 1px;
+            border-radius: 6px; margin-top: 15px; border: 1px solid rgba(255,255,255,0.1); cursor: pointer; overflow: hidden; transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%); transform: skewX(-25deg); animation: buttonShine 3s infinite; }
+        .btn:hover { background-color: var(--gold); transform: translateY(-3px); box-shadow: 0 8px 25px rgba(201,151,107,0.4); color: white; }
+
+        .glass-panel {
+            width: 100%; padding: 35px 20px;
+            background: rgba(255,255,255,0.45); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.9); border-radius: 16px; margin-top: 15px;
+            box-shadow: 0 15px 35px rgba(201,151,107,0.2), inset 0 0 15px rgba(255,255,255,0.5);
+            transition: transform 0.3s ease;
+        }
+        .glass-panel:hover { transform: translateY(-5px); }
+
+        /* ===== COLUMNA 1 ===== */
+        .hero-photo { width: 100%; max-width: 320px; aspect-ratio: 3/4; object-fit: cover; border-radius: 160px 160px 12px 12px; border: 4px solid var(--white); box-shadow: 0 10px 25px rgba(0,0,0,0.2); margin: 25px 0 10px; position: relative; z-index: 1; }
+        .names-title { font-size: clamp(2.3rem, 10.5vw, 3.1rem); line-height: 1.1; margin-bottom: 20px; margin-top: 20px; z-index: 1; position: relative; font-weight: 600; letter-spacing: 1px; width: 100%; }
+        .names-title span { font-family: var(--font-script); font-size: 4.4rem; display: block; margin: 4px 0; color: var(--gold); text-transform: lowercase; line-height: 1; }
+        .names-title small { display: block; margin-top: 12px; font-family: var(--font-sans); font-size: 0.45em; letter-spacing: 10px; font-weight: 500; text-indent: 10px; }
+        .invite-text { font-family: var(--font-sans); font-size: 0.9rem; letter-spacing: 2px; margin-top: 25px; font-weight: 500; position: relative; z-index: 1; }
+        .invite-boda { font-family: var(--font-script); font-size: 4rem; line-height: 1.1; margin-bottom: 10px; color: var(--accent); text-shadow: 2px 2px 4px rgba(0,0,0,0.1); position: relative; z-index: 1; }
+        .intro-text { font-family: var(--font-body); font-style: italic; font-size: 1.1rem; margin: 10px 0; color: var(--dark); line-height: 1.6; max-width: 300px; }
+
+        .save-date-title { font-family: var(--font-sans); font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 5px; margin-top: 25px; color: var(--gold); font-weight: 600; }
+        .save-date-date { font-family: var(--font-title); font-size: 3.2rem; color: var(--dark); margin-bottom: 5px; }
+
+        .calendar-wrapper { width: 100%; max-width: 320px; margin: 25px auto; font-family: var(--font-sans); font-size: 0.9rem; }
+        .calendar-month { text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; font-weight: 600; color: var(--accent); }
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+        .calendar-header { font-weight: 600; color: var(--gold); margin-bottom: 5px; font-size: 0.8rem; }
+        .calendar-day { padding: 8px 0; color: var(--text-color); }
+        .calendar-day.highlight { background-color: var(--accent); color: var(--white); border-radius: 50%; font-weight: bold; box-shadow: 0 0 15px rgba(182,90,58,0.8); animation: pulseGlow 2s infinite alternate; }
+
+        #countdown-timer {
+            font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 1px; color: var(--dark); font-weight: 700;
+            margin: 35px 0; padding: 20px 10px; width: 100%;
+            background: linear-gradient(to right, transparent, rgba(201,151,107,0.15), transparent);
+            border-top: 1px solid rgba(201,151,107,0.6); border-bottom: 1px solid rgba(201,151,107,0.6);
+            display: flex; justify-content: space-between; white-space: nowrap; align-items: center;
+        }
+        #countdown-timer b { font-size: 1.3rem; color: var(--accent); margin-right: 3px; display: inline-block; }
+
+        /* ===== COLUMNA 2 ===== */
+        .col-dark h2 { color: var(--gold); }
+        .timeline-section { width: 100%; padding: 10px; position: relative; margin-top: 20px; }
+        .timeline-section::before { content: ''; position: absolute; left: 32.5px; top: 20px; bottom: 20px; width: 2px; background-color: rgba(201,151,107,0.4); z-index: 0; }
+        .timeline-item { display: flex; align-items: flex-start; margin-bottom: 38px; position: relative; z-index: 1; transition: transform 0.3s; }
+        .timeline-item:hover { transform: translateX(10px); }
+        .timeline-icon { width: 45px; height: 45px; flex-shrink: 0; background-color: var(--gold); color: var(--dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; position: relative; z-index: 2; margin-right: 20px; box-shadow: 0 0 0 5px var(--dark), 0 0 15px rgba(201,151,107,0.5); }
+        .timeline-content { text-align: left; padding-top: 5px; }
+        .timeline-time { font-family: var(--font-sans); font-weight: 600; font-size: 1.3rem; color: var(--gold); letter-spacing: 1px; }
+        .timeline-event { font-family: var(--font-body); font-size: 1.1rem; color: var(--cream); margin-top: 5px; }
+
+        .dress-code-title { font-family: var(--font-sans); font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 10px; color: var(--gold); margin-top: 10px; }
+        .colors { display: flex; justify-content: center; gap: 15px; margin: 20px 0; }
+        .color-swatch { width: 40px; height: 40px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.8); box-shadow: 0 4px 10px rgba(0,0,0,0.5); transition: transform 0.3s; }
+        .color-swatch:hover { transform: scale(1.2); }
+
+        /* ===== COLUMNA 3 ===== */
+        .venue-name { font-family: var(--font-script); font-size: 3.6rem; color: var(--accent); margin-bottom: 10px; line-height: 1.1; }
+        .venue-time { font-family: var(--font-sans); font-size: 0.95rem; letter-spacing: 2px; color: var(--dark); font-weight: 600; }
+        .map-container { width: 100%; height: 300px; margin: 25px 0 5px; border-radius: 12px; overflow: hidden; border: 4px solid var(--white); box-shadow: 0 10px 25px rgba(0,0,0,0.15); transition: transform 0.3s; }
+        .map-container:hover { transform: scale(1.02); }
+        .map-container iframe { width: 100%; height: 100%; border: none; }
+
+        .gift-text { font-size: 1.05rem; line-height: 1.7; font-style: italic; color: var(--text-color); }
+        .gift-data { margin-top: 20px; padding: 18px; background: rgba(255,255,255,0.7); border-radius: 10px; border: 1px dashed var(--gold); font-family: var(--font-sans); }
+        .gift-bank { font-size: 0.8rem; letter-spacing: 3px; color: var(--accent); font-weight: 700; text-transform: uppercase; }
+        .gift-number { font-size: 1.15rem; letter-spacing: 2px; color: var(--dark); font-weight: 600; margin-top: 8px; word-break: break-all; }
+
+        .form-group { margin-bottom: 20px; text-align: left; width: 100%; }
+        .form-group label { display: block; font-family: var(--font-sans); font-size: 0.85rem; color: var(--dark); margin-bottom: 8px; letter-spacing: 1px; font-weight: 600; }
+        .form-group input[type="text"], .form-group select, .form-group textarea {
+            width: 100%; padding: 15px; background: rgba(255,255,255,0.9); border: 2px solid transparent;
+            border-radius: 8px; font-family: var(--font-body); font-size: 1rem; color: var(--text-color); outline: none; transition: all 0.3s;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .form-group input[type="text"]:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); box-shadow: 0 0 15px rgba(201,151,107,0.35); background: #fff; transform: translateY(-2px); }
+        .radio-container { display: flex; gap: 20px; }
+        .radio-label { display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 0.95rem; color: var(--text-color); font-weight: 500; }
+
+        .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; margin-top: 50px; }
+        .gallery img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 10px; border: 3px solid var(--white); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+
+        .dark-block { background-color: var(--dark); color: var(--cream); width: 100%; padding: 50px 20px; margin-top: 50px; position: relative; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+
+        @media (max-width: 992px) {
+            .invitation-container { grid-template-columns: 1fr; border-radius: 0; box-shadow: none; }
+            .col-dark { padding: 60px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- AUDIO: sube tu canción a assets/song.mp3 -->
+    <!-- Referencia Spotify: https://open.spotify.com/track/5y2ijHECwFYWqcAHKTZgzD -->
+    <audio id="bg-audio" loop>
+        <source src="assets/song.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- SOBRE -->
+    <div id="envelope-screen">
+        <div class="envelope-wrapper" onclick="openInvitation()">
+            <div class="envelope-front"></div>
+            <div class="envelope-flap">
+                <div class="seal glowing-icon">A&amp;F</div>
+            </div>
+            <div class="envelope-body"></div>
+        </div>
+        <div class="envelope-text">Toca para abrir</div>
+    </div>
+
+    <button id="audio-btn" onclick="toggleAudio()">
+        <i class="fa-solid fa-music" id="audio-icon"></i>
+    </button>
+
+    <div id="invitation-content">
+        <div class="invitation-container">
+
+            <!-- ============ COLUMNA 1 ============ -->
+            <div class="column col-light">
+
+                <div class="sparkle-container">
+                    <i class="fa-solid fa-star sparkle"></i>
+                    <i class="fa-solid fa-star sparkle"></i>
+                    <i class="fa-solid fa-star sparkle"></i>
+                    <i class="fa-solid fa-star sparkle"></i>
+                </div>
+
+                <p class="invite-text fade-in">TENEMOS EL HONOR DE INVITARTE A NUESTRO</p>
+                <div class="invite-boda fade-in scale-in">Aniversario de Bodas</div>
+
+                <img class="hero-photo fade-in" src="assets/foto1.jpg" alt="Abigail y Francisco" onerror="this.style.display='none'">
+
+                <h1 class="names-title fade-in shimmer-text">
+                    ABIGAIL
+                    <span>&amp;</span>
+                    FRANCISCO
+                    <small>ENCINAS</small>
+                </h1>
+
+                <div class="divider fade-in"><i class="fa-solid fa-heart glowing-icon" style="font-size: 0.8rem;"></i></div>
+
+                <p class="intro-text fade-in">Celebremos juntos el amor, la vida compartida y el camino que seguimos construyendo.</p>
+
+                <div class="save-date fade-in">
+                    <p class="save-date-title">RESERVA LA FECHA</p>
+                    <div class="save-date-date shimmer-text" style="background-image: linear-gradient(90deg, var(--dark) 0%, var(--gold) 50%, var(--dark) 100%); background-size: 200% auto;">24 &bull; 03 &bull; 2027</div>
+                    <p class="save-date-title" style="color: var(--dark);">MIÉRCOLES</p>
+                </div>
+
+                <!-- Calendario Marzo 2027 (1 de marzo = lunes) -->
+                <div class="calendar-wrapper fade-in">
+                    <div class="calendar-month">Marzo 2027</div>
+                    <div class="calendar-grid calendar-header">
+                        <div>DOM</div><div>LUN</div><div>MAR</div><div>MIÉ</div><div>JUE</div><div>VIE</div><div>SÁB</div>
+                    </div>
+                    <div class="calendar-grid">
+                        <div></div>
+                        <div class="calendar-day">1</div><div class="calendar-day">2</div><div class="calendar-day">3</div><div class="calendar-day">4</div><div class="calendar-day">5</div><div class="calendar-day">6</div>
+                        <div class="calendar-day">7</div><div class="calendar-day">8</div><div class="calendar-day">9</div><div class="calendar-day">10</div><div class="calendar-day">11</div><div class="calendar-day">12</div><div class="calendar-day">13</div>
+                        <div class="calendar-day">14</div><div class="calendar-day">15</div><div class="calendar-day">16</div><div class="calendar-day">17</div><div class="calendar-day">18</div><div class="calendar-day">19</div><div class="calendar-day">20</div>
+                        <div class="calendar-day">21</div><div class="calendar-day">22</div><div class="calendar-day">23</div><div class="calendar-day highlight">24</div><div class="calendar-day">25</div><div class="calendar-day">26</div><div class="calendar-day">27</div>
+                        <div class="calendar-day">28</div><div class="calendar-day">29</div><div class="calendar-day">30</div><div class="calendar-day">31</div>
+                    </div>
+                </div>
+
+                <div id="countdown-timer" class="fade-in">
+                    <span><b id="dias">00</b> DÍAS</span>
+                    <span><b id="horas">00</b> HRS</span>
+                    <span><b id="minutos">00</b> MIN</span>
+                    <span><b id="segundos">00</b> SEG</span>
+                </div>
+
+                <button onclick="downloadICS()" class="btn fade-in" style="width: 85%;"><i class="fa-regular fa-calendar-plus"></i> AGREGAR AL CALENDARIO</button>
+            </div>
+
+            <!-- ============ COLUMNA 2 ============ -->
+            <div class="column col-dark">
+
+                <h2 class="fade-in" style="font-size: 2.5rem; margin-bottom: 5px; letter-spacing: 3px;">ITINERARIO</h2>
+                <div class="divider fade-in"><i class="fa-solid fa-clock glowing-icon" style="font-size: 0.9rem;"></i></div>
+
+                <div class="timeline-section">
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-icon"><i class="fa-solid fa-champagne-glasses"></i></div>
+                        <div class="timeline-content"><div class="timeline-time">6:30 PM</div><div class="timeline-event">Bienvenida y recepción</div></div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-icon"><i class="fa-solid fa-heart"></i></div>
+                        <div class="timeline-content"><div class="timeline-time">7:00 PM</div><div class="timeline-event">Entrada y baile de novios</div></div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-icon"><i class="fa-solid fa-camera"></i></div>
+                        <div class="timeline-content"><div class="timeline-time">7:15 PM</div><div class="timeline-event">Fotos</div></div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-icon"><i class="fa-solid fa-music"></i></div>
+                        <div class="timeline-content"><div class="timeline-time">7:30 PM</div><div class="timeline-event">Música y baile</div></div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-icon"><i class="fa-solid fa-utensils"></i></div>
+                        <div class="timeline-content"><div class="timeline-time">8:30 PM</div><div class="timeline-event">Cena</div></div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-icon"><i class="fa-solid fa-cake-candles"></i></div>
+                        <div class="timeline-content"><div class="timeline-time">9:30 PM</div><div class="timeline-event">Pastel</div></div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-icon"><i class="fa-solid fa-moon"></i></div>
+                        <div class="timeline-content"><div class="timeline-time">12:00 AM</div><div class="timeline-event">Cierre de celebración</div></div>
+                    </div>
+                </div>
+
+                <div class="fade-in scale-in" style="margin-top: 40px; background: rgba(0,0,0,0.2); padding: 40px 20px; border-radius: 12px; border: 1px solid rgba(201,151,107,0.3); width: 100%;">
+                    <p class="dress-code-title">CÓDIGO DE VESTIMENTA</p>
+                    <div class="divider"><i class="fa-solid fa-hat-cowboy glowing-icon" style="font-size: 0.9rem;"></i></div>
+                    <p style="font-family: var(--font-title); font-size: 2.4rem; margin-bottom: 20px; letter-spacing: 2px; color: var(--cream);">Vaquero Formal</p>
+                    <div class="colors">
+                        <div class="color-swatch" style="background-color: #F6EDE4;"></div>
+                        <div class="color-swatch" style="background-color: #D9A07F;"></div>
+                        <div class="color-swatch" style="background-color: #B65A3A;"></div>
+                        <div class="color-swatch" style="background-color: #8A3F25;"></div>
+                        <div class="color-swatch" style="background-color: #4A2418;"></div>
+                    </div>
+                    <p style="font-family: var(--font-sans); font-size: 0.85rem; letter-spacing: 1px; line-height: 1.8; color: var(--cream); opacity: 0.95;">
+                        <strong style="color: var(--gold);">Mujeres:</strong> vestido largo o midi, de preferencia con botas vaqueras.<br>
+                        <strong style="color: var(--gold);">Hombres:</strong> vaquero formal.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ============ COLUMNA 3 ============ -->
+            <div class="column col-light">
+
+                <h2 class="fade-in" style="font-size: 2.5rem; letter-spacing: 2px;">CELEBRACIÓN</h2>
+                <div class="divider fade-in"><i class="fa-solid fa-map-location-dot glowing-icon" style="font-size: 0.9rem;"></i></div>
+
+                <div class="venue-name fade-in scale-in">Distrito de Riego</div>
+                <p class="venue-time fade-in"><i class="fa-regular fa-clock"></i> 7:00 PM</p>
+
+                <div class="map-container fade-in">
+                    <!-- Mapa: si el pin no cae exacto, reemplaza el src con el "Insertar un mapa" de Google Maps -->
+                    <iframe src="https://www.google.com/maps?q=Distrito%20de%20Riego&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+
+                <a href="https://maps.app.goo.gl/MqkEQviTXdb8Jz5JA?g_st=ic" target="_blank" rel="noopener" class="btn fade-in" style="width: 100%;"><i class="fa-solid fa-location-arrow"></i> CÓMO LLEGAR</a>
+
+                <!-- REGALOS -->
+                <div class="fade-in" style="width: 100%; margin-top: 60px;">
+                    <h2 style="font-size: 2.2rem; letter-spacing: 2px;">REGALOS</h2>
+                    <div class="divider"><i class="fa-solid fa-gift glowing-icon" style="font-size: 0.9rem;"></i></div>
+                    <div class="glass-panel scale-in">
+                        <p class="gift-text">Su presencia es nuestro mejor regalo. Si desean hacernos un obsequio, agradeceremos su aportación en sobre o transferencia.</p>
+                        <div class="gift-data">
+                            <p class="gift-bank"><i class="fa-solid fa-building-columns"></i> Banorte</p>
+                            <p class="gift-number" id="giftNumber">4915 6663 6468 8279</p>
+                            <button type="button" class="btn" onclick="copyAccount()" style="padding: 12px 20px; margin-top: 12px;"><i class="fa-regular fa-copy"></i> <span id="copyLabel">COPIAR NÚMERO</span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ASISTENCIA -->
+                <div class="fade-in" style="width: 100%; margin-top: 60px;">
+                    <h2 style="font-size: 2.2rem; letter-spacing: 2px;">ASISTENCIA</h2>
+                    <div class="divider"><i class="fa-solid fa-envelope-open-text glowing-icon" style="font-size: 0.8rem;"></i></div>
+                    <p style="font-family: var(--font-sans); font-size: 0.85rem; letter-spacing: 1px; color: var(--dark); font-weight: 600;">Favor de confirmar antes del <span style="color: var(--accent);">1 de marzo de 2027</span></p>
+
+                    <div class="glass-panel scale-in">
+                        <div id="paseSection" style="display: none; text-align: center; margin-bottom: 30px; border-bottom: 1px solid rgba(201,151,107,0.4); padding-bottom: 25px;">
+                            <p style="font-family: var(--font-sans); font-size: 0.85rem; letter-spacing: 3px; color: var(--accent); margin-bottom: 5px; font-weight: 700;">PASE DE ENTRADA</p>
+                            <h2 id="guestNameDisplay" style="font-size: 2.2rem; margin: 10px 0; color: var(--dark);">Invitado Especial</h2>
+                            <p style="font-size: 1.15rem; font-family: var(--font-body); color: var(--text-color);">Lugares reservados: <span id="guestPassesDisplay" style="font-weight: bold; color: var(--accent); font-size: 1.6rem;">2</span></p>
+                        </div>
+
+                        <form id="rsvpForm">
+                            <div id="genericRSVPInputs">
+                                <div class="form-group"><label>Nombre(s):</label><input type="text" id="rsvpNombre" placeholder="Ej. Juan"></div>
+                                <div class="form-group"><label>Apellido(s):</label><input type="text" id="rsvpApellido" placeholder="Ej. Pérez"></div>
+                                <div class="form-group">
+                                    <label>¿Asistirás?:</label>
+                                    <select id="rsvpAsistencia">
+                                        <option value="">Selecciona una opción</option>
+                                        <option value="¡Sí, ahí estaré!">¡Sí, ahí estaré!</option>
+                                        <option value="Lamentablemente no podré asistir">Lamentablemente no podré asistir</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div id="dynamicGuestList" style="width: 100%; text-align: left;"></div>
+
+                            <button type="button" onclick="sendRSVP()" class="btn" style="width: 100%; font-size: 1.05rem; font-weight: bold; padding: 18px; border-radius: 8px;">
+                                <i class="fa-brands fa-whatsapp"></i> CONFIRMAR
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- BUENOS DESEOS -->
+                <div class="fade-in" style="width: 100%; margin-top: 50px;">
+                    <h2 style="font-size: 2.2rem; letter-spacing: 2px;">BUENOS DESEOS</h2>
+                    <div class="divider"><i class="fa-solid fa-pen-fancy glowing-icon" style="font-size: 0.8rem;"></i></div>
+                    <div class="glass-panel scale-in" style="margin-top: 10px;">
+                        <form id="wishesForm">
+                            <div class="form-group">
+                                <label>Escribe un mensaje para Abigail y Francisco:</label>
+                                <textarea id="wishesText" rows="4" required placeholder="¡Felicidades por su aniversario!"></textarea>
+                            </div>
+                            <button type="button" onclick="sendWishes()" class="btn" style="width: 100%; background-color: var(--gold); color: white; font-size: 1.05rem; font-weight: bold; padding: 18px; border-radius: 8px;">
+                                <i class="fa-brands fa-whatsapp"></i> ENVIAR MENSAJE
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- GALERÍA (sube foto2.jpg y foto3.jpg a assets) -->
+                <div class="gallery fade-in">
+                    <img src="assets/foto2.jpg" alt="Abigail y Francisco" onerror="this.style.display='none'">
+                    <img src="assets/foto3.jpg" alt="Abigail y Francisco" onerror="this.style.display='none'">
+                </div>
+
+                <div class="dark-block fade-in scale-in" style="text-align: center;">
+                    <h3 class="shimmer-text" style="font-family: var(--font-script); font-size: 4.5rem; margin-bottom: 15px; background-image: linear-gradient(90deg, var(--gold) 0%, #fff 30%, var(--cream) 50%, #fff 70%, var(--gold) 100%); background-size: 200% auto;">¡Gracias!</h3>
+                    <p style="font-size: 1.15rem; margin-bottom: 30px; font-style: italic; color: var(--cream);">Tu presencia hará de este día un momento inolvidable.</p>
+                    <div style="font-family: var(--font-sans); letter-spacing: 5px; font-size: 1rem; text-transform: uppercase; color: var(--gold); font-weight: 600;">Abigail &amp; Francisco</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // --- 1. SOBRE Y AUDIO ---
+        const audio = document.getElementById('bg-audio');
+        const audioIcon = document.getElementById('audio-icon');
+        const audioBtn = document.getElementById('audio-btn');
+        let envelopeOpened = false;
+
+        function openInvitation() {
+            if (envelopeOpened) return;
+            envelopeOpened = true;
+
+            const envelopeScreen = document.getElementById('envelope-screen');
+            const envelopeWrapper = document.querySelector('.envelope-wrapper');
+            const invitationContent = document.getElementById('invitation-content');
+
+            envelopeWrapper.classList.add('open');
+
+            audio.play().then(() => {
+                audioIcon.classList.remove('fa-music');
+                audioIcon.classList.add('fa-pause');
+            }).catch(e => console.log("Auto-play prevenido", e));
+
+            setTimeout(() => {
+                envelopeScreen.style.opacity = '0';
+                invitationContent.style.visibility = 'visible';
+                invitationContent.style.opacity = '1';
+                audioBtn.style.display = 'flex';
+                setTimeout(() => { envelopeScreen.style.display = 'none'; }, 1000);
+            }, 800);
+        }
+
+        function toggleAudio() {
+            if (audio.paused) {
+                audio.play();
+                audioIcon.classList.remove('fa-music');
+                audioIcon.classList.add('fa-pause');
+            } else {
+                audio.pause();
+                audioIcon.classList.remove('fa-pause');
+                audioIcon.classList.add('fa-music');
+            }
+        }
+
+        // --- 2. WHATSAPP ---
+        const telefonoWhatsApp = "526441146761";
+
+        // --- 3. INICIALIZACIÓN ---
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.fade-in, .divider, .scale-in').forEach(el => observer.observe(el));
+
+            // Invitados dinámicos por URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const invitado = urlParams.get('invitado');
+            const pases = urlParams.get('pases');
+            const nombresStr = urlParams.get('nombres');
+
+            if (invitado && pases) {
+                document.getElementById('paseSection').style.display = 'block';
+                document.getElementById('guestNameDisplay').textContent = invitado;
+                document.getElementById('guestPassesDisplay').textContent = pases;
+            }
+
+            if (nombresStr) {
+                const nombres = nombresStr.split(',');
+                const listContainer = document.getElementById('dynamicGuestList');
+                let html = `<label style="font-family: var(--font-sans); font-size: 0.95rem; color: var(--dark); margin-bottom: 15px; display: block; font-weight: 600;">Selecciona quiénes asisten:</label>`;
+                nombres.forEach((nombre, index) => {
+                    html += `
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid rgba(201,151,107,0.4);">
+                        <span style="font-family: var(--font-body); font-size: 1.05rem; font-weight: 500; color: var(--text-color); flex: 1; min-width: 120px;">${nombre.trim()}</span>
+                        <div class="radio-container" style="flex-shrink: 0;">
+                            <label class="radio-label"><input type="radio" name="asistencia_${index}" value="Sí"> Sí</label>
+                            <label class="radio-label"><input type="radio" name="asistencia_${index}" value="No"> No</label>
+                        </div>
+                    </div>`;
+                });
+                listContainer.innerHTML = html;
+                document.getElementById('genericRSVPInputs').style.display = 'none';
+            }
+
+            // Cuenta regresiva: 24 de marzo de 2027, 6:30 PM (hora local del dispositivo)
+            const countDownDate = new Date("Mar 24, 2027 18:30:00").getTime();
+            const x = setInterval(function () {
+                const now = new Date().getTime();
+                const distance = countDownDate - now;
+
+                if (distance < 0) {
+                    clearInterval(x);
+                    document.getElementById("countdown-timer").innerHTML = "<span class='glowing-icon' style='font-size: 1.5rem; text-align: center; width: 100%; color: var(--gold);'>¡HOY ES EL GRAN DÍA!</span>";
+                    return;
+                }
+
+                const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById("dias").innerHTML = d < 10 ? "0" + d : d;
+                document.getElementById("horas").innerHTML = h < 10 ? "0" + h : h;
+                document.getElementById("minutos").innerHTML = m < 10 ? "0" + m : m;
+                document.getElementById("segundos").innerHTML = s < 10 ? "0" + s : s;
+            }, 1000);
+        });
+
+        // --- 4. RSVP ---
+        function sendRSVP() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const nombresStr = urlParams.get('nombres');
+            const invitado = urlParams.get('invitado');
+            let mensaje = "";
+
+            if (nombresStr) {
+                const nombres = nombresStr.split(',');
+                let confirmados = [], declinados = [], todosRespondidos = true;
+
+                nombres.forEach((nombre, index) => {
+                    const opc = document.querySelector(`input[name="asistencia_${index}"]:checked`);
+                    if (!opc) todosRespondidos = false;
+                    else if (opc.value === 'Sí') confirmados.push(nombre.trim());
+                    else declinados.push(nombre.trim());
+                });
+
+                if (!todosRespondidos) {
+                    alert("Por favor, selecciona si asiste o no cada persona de la lista.");
+                    return;
+                }
+
+                mensaje = `¡Hola! Somos la *${invitado || 'Familia'}* y aquí está nuestra confirmación de asistencia a su aniversario:\n\n`;
+                if (confirmados.length > 0) mensaje += `✅ *Asistirán:*\n- ${confirmados.join('\n- ')}\n\n`;
+                if (declinados.length > 0) mensaje += `❌ *No podrán asistir:*\n- ${declinados.join('\n- ')}\n\n`;
+            } else {
+                const nombre = document.getElementById('rsvpNombre').value.trim();
+                const apellido = document.getElementById('rsvpApellido').value.trim();
+                const asistencia = document.getElementById('rsvpAsistencia').value;
+
+                if (!nombre || !apellido || !asistencia) {
+                    alert("Por favor, completa tu nombre, apellido y estado de asistencia.");
+                    return;
+                }
+
+                mensaje = `Hola Abigail y Francisco, soy *${nombre} ${apellido}*.\n\nQuiero confirmar mi respuesta a su aniversario de bodas: *${asistencia}*\n\n`;
+            }
+
+            window.open(`https://wa.me/${telefonoWhatsApp}?text=${encodeURIComponent(mensaje)}`, '_blank');
+        }
+
+        // --- 5. BUENOS DESEOS ---
+        function sendWishes() {
+            const wishes = document.getElementById('wishesText').value.trim();
+            if (!wishes) {
+                alert("Por favor, escribe un mensaje primero.");
+                return;
+            }
+            const mensaje = `¡Hola Abigail y Francisco! Les escribo para dejarles mis mejores deseos por su aniversario de bodas:\n\n"${wishes}"`;
+            window.open(`https://wa.me/${telefonoWhatsApp}?text=${encodeURIComponent(mensaje)}`, '_blank');
+        }
+
+        // --- 6. COPIAR CUENTA ---
+        function copyAccount() {
+            const num = "4915666364688279";
+            const label = document.getElementById('copyLabel');
+            const done = () => { label.textContent = "¡COPIADO!"; setTimeout(() => label.textContent = "COPIAR NÚMERO", 2000); };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(num).then(done).catch(() => alert("Número: " + num));
+            } else {
+                alert("Número: " + num);
+            }
+        }
+
+        // --- 7. DESCARGAR ICS (hora local, sin zona fija) ---
+        function downloadICS() {
+            const calData = `BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Aniversario Abigail y Francisco//ES\nBEGIN:VEVENT\nDTSTART:20270324T183000\nDTEND:20270325T000000\nSUMMARY:Aniversario de Bodas de Abigail y Francisco\nLOCATION:Distrito de Riego\nDESCRIPTION:¡Acompáñanos a celebrar nuestro aniversario de bodas!\nEND:VEVENT\nEND:VCALENDAR`;
+            const blob = new Blob([calData], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Aniversario_Abigail_y_Francisco.ics';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+    </script>
+</body>
+</html>
